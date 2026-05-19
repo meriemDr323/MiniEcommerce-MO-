@@ -1,6 +1,7 @@
 package com.example.miniecommerce.entities;
 
 import com.example.miniecommerce.enums.CommandeEnum;
+import com.example.miniecommerce.enums.PaiementEnum;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -25,13 +26,13 @@ public class Commandes {
     private Double montant;
     private String adresseDeLivraison;
 
+    @Enumerated(EnumType.STRING)
+    private PaiementEnum methodePaiement;
+
     @ManyToOne
     @JoinColumn
     private Utilisateurs utilisateur;
 
-    @OneToMany(mappedBy = "commandes" , fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "commandes", fetch = FetchType.LAZY)
     private List<LigneCommandes> ligneCommandes = new ArrayList<>();
-
-    @OneToOne(mappedBy = "commandes" , fetch = FetchType.LAZY)
-    private Paiements paiements;
 }

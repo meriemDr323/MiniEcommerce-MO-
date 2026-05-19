@@ -3,153 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boutique - WatchLux</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Boutique - GlamBeauty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Outfit', sans-serif; background: #0a0a0a; color: #f1f1f1; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --rose: #e8678a; --rose-dark: #c94e70; --rose-light: #fce8ef;
+            --bordeaux: #8b1a4a; --cream: #fdf6f0; --beige: #f5e6d8;
+            --text: #3a2535; --text-light: #9b7a8b;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
 
         nav {
-            background: rgba(10,10,10,0.95); border-bottom: 1px solid #222;
-            padding: 1rem 3rem; display: flex; justify-content: space-between; align-items: center;
-            position: sticky; top: 0; z-index: 100;
+            position: sticky; top: 0; z-index: 200;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1.4rem 3.5rem;
+            background: rgba(253,246,240,0.97); backdrop-filter: blur(12px);
+            border-bottom: 1px solid #f0dce8;
         }
-        .logo { font-size: 1.6rem; font-weight: 700; color: #d4af37; letter-spacing: 2px; text-decoration: none; }
-        .logo span { color: #fff; }
-        .nav-links { display: flex; gap: 2rem; align-items: center; }
-        .nav-links a { color: #ccc; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
-        .nav-links a:hover, .nav-links a.active { color: #d4af37; }
-        .nav-cart {
-            background: #d4af37; color: #000 !important; font-weight: 700;
-            padding: 0.5rem 1.2rem; border-radius: 6px; text-decoration: none; font-size: 0.9rem;
-        }
+        .logo { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--bordeaux); text-decoration: none; letter-spacing: 2px; }
+        .logo em { color: var(--rose); font-style: italic; }
+        .nav-center { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-center a { color: var(--text); text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; position: relative; }
+        .nav-center a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px; background: var(--rose); transform: scaleX(0); transition: transform 0.3s; }
+        .nav-center a:hover::after, .nav-center a.active::after { transform: scaleX(1); }
+        .nav-center a:hover, .nav-center a.active { color: var(--rose-dark); }
+        .nav-cart { display: flex; align-items: center; gap: 0.5rem; background: var(--bordeaux); color: #fff !important; padding: 0.6rem 1.6rem; border-radius: 2px; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+        .nav-cart:hover { background: var(--rose-dark); }
 
         .page-header {
-            background: linear-gradient(135deg, #111 0%, #1a1208 100%);
-            padding: 3rem; border-bottom: 1px solid #1e1e1e;
+            position: relative; overflow: hidden;
+            min-height: 340px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid #f0dce8;
         }
-        .page-header h1 { font-size: 2rem; font-weight: 700; }
-        .page-header h1 span { color: #d4af37; }
-        .page-header p { color: #666; margin-top: 0.4rem; }
-
-        .content { max-width: 1200px; margin: 0 auto; padding: 2.5rem 3rem; }
-
-        /* SEARCH BAR */
-        .search-bar {
-            display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;
+        .page-header-img {
+            position: relative; overflow: hidden;
         }
+        .page-header-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            object-position: center;
+            filter: brightness(0.92) saturate(1.1);
+        }
+        .page-header-img-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to right, transparent 60%, var(--cream) 100%);
+        }
+        .page-header-content {
+            background: linear-gradient(135deg, var(--rose-light), var(--beige));
+            padding: 3.5rem 3.5rem;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .page-header-label { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--rose); font-weight: 600; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+        .page-header-label::before { content: ''; display: block; width: 30px; height: 1px; background: var(--rose); }
+        .page-header h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 400; color: var(--bordeaux); }
+        .page-header h1 em { font-style: italic; color: var(--rose); }
+        .page-header p { color: var(--text-light); margin-top: 0.5rem; font-size: 0.92rem; font-weight: 300; }
+
+        .content { max-width: 1280px; margin: 0 auto; padding: 3rem 3.5rem; }
+
+        .search-bar { display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
         .search-bar input, .search-bar select {
-            background: #111; border: 1px solid #222; color: #f1f1f1;
-            padding: 0.65rem 1rem; border-radius: 8px; font-family: 'Outfit', sans-serif;
-            font-size: 0.95rem; flex: 1; min-width: 200px;
-            transition: border-color 0.2s;
+            background: #fff; border: 1.5px solid #f0dce8; color: var(--text);
+            padding: 0.75rem 1.2rem; border-radius: 2px; font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem; flex: 1; min-width: 200px; transition: border-color 0.2s; outline: none;
         }
-        .search-bar input:focus, .search-bar select:focus { outline: none; border-color: #d4af37; }
-        .search-bar select option { background: #111; }
-        .btn-search {
-            background: #d4af37; color: #000; border: none; cursor: pointer;
-            padding: 0.65rem 1.5rem; border-radius: 8px; font-weight: 700;
-            font-family: 'Outfit', sans-serif; font-size: 0.95rem; transition: background 0.2s;
-        }
-        .btn-search:hover { background: #c49e2d; }
-        .btn-reset {
-            background: transparent; color: #666; border: 1px solid #333; cursor: pointer;
-            padding: 0.65rem 1.2rem; border-radius: 8px; font-family: 'Outfit', sans-serif;
-            font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center;
-            transition: all 0.2s;
-        }
-        .btn-reset:hover { border-color: #555; color: #ccc; }
+        .search-bar input:focus, .search-bar select:focus { border-color: var(--rose); }
+        .btn-search { background: var(--bordeaux); color: #fff; border: none; cursor: pointer; padding: 0.75rem 2rem; border-radius: 2px; font-weight: 600; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase; transition: background 0.2s; }
+        .btn-search:hover { background: var(--rose-dark); }
+        .btn-reset { background: transparent; color: var(--text-light); border: 1.5px solid #f0dce8; cursor: pointer; padding: 0.75rem 1.5rem; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; text-decoration: none; display: inline-flex; align-items: center; transition: all 0.2s; }
+        .btn-reset:hover { border-color: var(--rose); color: var(--rose); }
 
-        /* PRODUCT GRID */
-        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
-        .product-card {
-            background: #111; border: 1px solid #1e1e1e;
-            border-radius: 12px; overflow: hidden; transition: all 0.3s;
-        }
-        .product-card:hover { border-color: #d4af37; transform: translateY(-4px); }
-        .product-img {
-            height: 200px; background: linear-gradient(135deg, #1a1208, #111);
-            display: flex; align-items: center; justify-content: center; font-size: 4rem;
-        }
-        .product-info { padding: 1.25rem; }
-        .product-category { font-size: 0.75rem; color: #d4af37; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; }
-        .product-name { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
-        .product-desc {
-            font-size: 0.85rem; color: #666; margin-bottom: 1rem; line-height: 1.5;
-            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-        }
-        .stock-badge {
-            display: inline-block; font-size: 0.75rem; font-weight: 600;
-            padding: 0.2rem 0.6rem; border-radius: 50px; margin-bottom: 1rem;
-        }
-        .in-stock { background: rgba(16,185,129,0.15); color: #10b981; }
-        .out-stock { background: rgba(239,68,68,0.15); color: #ef4444; }
-        .product-footer { display: flex; justify-content: space-between; align-items: center; }
-        .product-price { font-size: 1.2rem; font-weight: 700; color: #d4af37; }
-        .btn-add {
-            background: #d4af37; color: #000; border: none; cursor: pointer;
-            padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700;
-            transition: background 0.2s; font-family: 'Outfit', sans-serif;
-        }
-        .btn-add:hover { background: #c49e2d; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+        .product-card { background: #fff; border: 1px solid #f0e0ea; display: flex; flex-direction: column; transition: all 0.35s; cursor: pointer; }
+        .product-card:hover { border-color: var(--rose); box-shadow: 0 30px 60px rgba(139,26,74,0.12); transform: translateY(-4px); }
+        .product-img { height: 220px; background: linear-gradient(145deg, var(--rose-light), var(--beige)); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+        .product-img img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.5s; }
+        .product-card:hover .product-img img { transform: scale(1.07); }
+        .product-info { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+        .product-category { font-size: 0.65rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--rose); font-weight: 600; margin-bottom: 0.5rem; }
+        .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--bordeaux); line-height: 1.3; margin-bottom: 0.5rem; }
+        .product-desc { font-size: 0.8rem; color: var(--text-light); line-height: 1.65; margin-bottom: 0.9rem; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .stock-badge { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 0.2rem 0.7rem; margin-bottom: 0.9rem; }
+        .in-stock { background: rgba(16,185,129,0.1); color: #0d9e6e; }
+        .out-stock { background: rgba(232,103,138,0.1); color: var(--rose); }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f5e6ee; padding-top: 1rem; margin-top: auto; }
+        .product-price { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--bordeaux); }
+        .btn-add { background: none; border: 1.5px solid var(--rose-dark); color: var(--rose-dark); cursor: pointer; padding: 0.45rem 1.2rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+        .btn-add:hover { background: var(--rose-dark); color: #fff; }
+        .out-of-stock { font-size: 0.72rem; color: var(--text-light); letter-spacing: 1px; font-style: italic; }
 
-        .empty-state { text-align: center; padding: 5rem 2rem; color: #555; }
-        .empty-state p { font-size: 1.1rem; margin-bottom: 1rem; }
+        .empty-state { text-align: center; padding: 5rem 2rem; color: var(--text-light); }
+        .empty-state p { font-size: 1rem; margin-bottom: 1.5rem; }
 
-        footer { border-top: 1px solid #1a1a1a; text-align: center; padding: 2rem; color: #555; font-size: 0.85rem; }
-        footer span { color: #d4af37; }
+        footer { background: var(--bordeaux); padding: 2rem 3.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: rgba(255,255,255,0.9); letter-spacing: 2px; }
+        .footer-logo em { color: var(--rose); font-style: italic; }
+        .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+        .footer-links { display: flex; gap: 1.5rem; }
+        .footer-links a { font-size: 0.72rem; color: rgba(255,255,255,0.5); text-decoration: none; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--rose); }
+
+        @media (max-width: 900px) { nav { padding: 1rem 1.5rem; } .content, .page-header-content { padding-left: 1.5rem; padding-right: 1.5rem; } .page-header { grid-template-columns: 1fr; } .page-header-img { height: 220px; } }
     </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav>
-    <a href="/" class="logo">Watch<span>Lux</span></a>
-    <div class="nav-links">
+    <a href="/" class="logo">Glam<em>Beauty</em></a>
+    <div class="nav-center">
         <a href="/">Accueil</a>
         <a href="/produits" class="active">Boutique</a>
-        <a href="/admin" title="Administration">⚙️ Admin</a>
-        <a href="/panier" class="nav-cart">🛒 Mon Panier</a>
     </div>
+    <a href="/panier" class="nav-cart">🛍 Panier</a>
 </nav>
 
-<!-- PAGE HEADER -->
 <div class="page-header">
-    <h1>Notre <span>Boutique</span></h1>
-    <p>Explorez notre collection complète de montres de luxe et de prestige.</p>
+    <div class="page-header-img">
+        <img src="/images/background.jpg" alt="GlamBeauty Boutique">
+        <div class="page-header-img-overlay"></div>
+    </div>
+    <div class="page-header-content">
+        <div class="page-header-label">Notre sélection</div>
+        <h1>Notre <em>Boutique</em> Beauté</h1>
+        <p>Explorez notre collection complète de maquillage et soins pour sublimer votre beauté.</p>
+    </div>
 </div>
 
-<!-- CONTENT -->
 <div class="content">
-
-    <!-- BARRE DE RECHERCHE -->
     <form action="/produits" method="get" class="search-bar">
-        <input type="text" name="search" placeholder="Rechercher une montre..." th:value="${searchKeyword}">
+        <input type="text" name="search" placeholder="Rechercher un produit beauté..." th:value="${searchKeyword}">
         <select name="categoryId">
             <option value="">Toutes les catégories</option>
-            <option th:each="cat : ${categories}"
-                    th:value="${cat.id}"
-                    th:text="${cat.nom}"
-                    th:selected="${cat.id == selectedCategoryId}">
-            </option>
+            <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.nom}" th:selected="${cat.id == selectedCategoryId}"></option>
         </select>
         <button type="submit" class="btn-search">Rechercher</button>
         <a href="/produits" class="btn-reset">Réinitialiser</a>
     </form>
 
-    <!-- GRILLE DES PRODUITS -->
     <div th:if="${!#lists.isEmpty(produits)}" class="product-grid">
         <div th:each="p : ${produits}" class="product-card">
             <div class="product-img">
-                <img th:if="${p.image != null and p.image != ''}" th:src="@{'/images/' + ${p.image}}" alt="Montre" style="width: 100%; height: 100%; object-fit: contain; padding: 10px;">
-                <span th:if="${p.image == null or p.image == ''}">⌚</span>
+                <img th:if="${p.image != null and p.image != ''}" th:src="@{'/images/' + ${p.image}}" alt="Produit beauté">
+                <span th:if="${p.image == null or p.image == ''}">💄</span>
             </div>
             <div class="product-info">
-                <div class="product-category" th:text="${p.categorie != null ? p.categorie.nom : 'Montre'}">Catégorie</div>
+                <div class="product-category" th:text="${p.categorie != null ? p.categorie.nom : 'Beauté'}">Catégorie</div>
                 <div class="product-name" th:text="${p.nom}">Nom</div>
                 <div class="product-desc" th:text="${p.description}">Description</div>
                 <span th:if="${p.quantite > 0}" class="stock-badge in-stock">● En stock</span>
-                <span th:if="${p.quantite <= 0}" class="stock-badge out-stock">● Rupture de stock</span>
+                <span th:if="${p.quantite <= 0}" class="stock-badge out-stock">● Épuisé</span>
                 <div class="product-footer">
                     <span class="product-price" th:text="${p.prix} + ' DH'">Prix</span>
                     <form th:if="${p.quantite > 0}" th:action="@{/panier/ajouter}" method="post" style="margin:0;">
@@ -157,21 +161,26 @@
                         <input type="hidden" name="quantite" value="1">
                         <button type="submit" class="btn-add">+ Ajouter</button>
                     </form>
+                    <span th:if="${p.quantite <= 0}" class="out-of-stock">Épuisé</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ETAT VIDE -->
     <div th:if="${#lists.isEmpty(produits)}" class="empty-state">
-        <p>Aucune montre trouvée pour cette recherche.</p>
-        <a href="/produits" class="btn-reset">Voir toutes les montres</a>
+        <p>💄 Aucun produit trouvé pour cette recherche.</p>
+        <a href="/produits" class="btn-reset">Voir tous les produits</a>
     </div>
-
 </div>
 
 <footer>
-    <p>© 2025 <span>WatchLux</span> — Tous droits réservés.</p>
+    <span class="footer-logo">Glam<em>Beauty</em></span>
+    <p class="footer-copy">© 2025 GlamBeauty · Maquillage · Soins · Accessoires</p>
+    <div class="footer-links">
+        <a href="#">À propos</a>
+        <a href="#">Contact</a>
+        <a href="/">Accueil</a>
+    </div>
 </footer>
 
 </body>

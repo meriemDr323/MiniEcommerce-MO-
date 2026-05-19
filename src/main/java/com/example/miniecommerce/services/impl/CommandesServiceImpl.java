@@ -7,10 +7,7 @@ import com.example.miniecommerce.entities.Paniers;
 import com.example.miniecommerce.entities.Produits;
 import com.example.miniecommerce.entities.Utilisateurs;
 import com.example.miniecommerce.enums.CommandeEnum;
-import com.example.miniecommerce.entities.Paiements;
 import com.example.miniecommerce.enums.PaiementEnum;
-import com.example.miniecommerce.enums.StatutPaiementEnum;
-import com.example.miniecommerce.repositories.PaiementsRepositorie;
 import com.example.miniecommerce.repositories.CommandesRepositorie;
 import com.example.miniecommerce.repositories.LigneCommandesRepositorie;
 import com.example.miniecommerce.repositories.LignePaniersRepositorie;
@@ -35,7 +32,6 @@ public class CommandesServiceImpl implements CommandesService {
     private LignePaniersRepositorie lignePaniersRepositorie;
     private ProduitsRepositorie produitsRepositorie;
     private LigneCommandesRepositorie ligneCommandesRepositorie;
-    private PaiementsRepositorie paiementsRepositorie;
 
     @Override
     public Commandes saveCommandes(Commandes commandes) {
@@ -70,9 +66,7 @@ public class CommandesServiceImpl implements CommandesService {
     @Override
     public Commandes passerCommande(Long utilisateurId, String adresseLivraison) {
         Utilisateurs user = utilisateursRepositorie.findById(utilisateurId).orElse(null);
-        if (user == null) {
-            throw new RuntimeException("Utilisateur non trouvé !");
-        }
+        if (user == null) throw new RuntimeException("Utilisateur non trouvé !");
 
         Paniers panier = null;
         for (Paniers p : paniersRepositorie.findAll()) {
@@ -81,19 +75,16 @@ public class CommandesServiceImpl implements CommandesService {
                 break;
             }
         }
-        if (panier == null) {
-            throw new RuntimeException("Panier non trouvé !");
-        }
+        if (panier == null) throw new RuntimeException("Panier non trouvé !");
 
         List<LignePaniers> cartLines = panier.getLignePaniers();
-        if (cartLines == null || cartLines.isEmpty()) {
+        if (cartLines == null || cartLines.isEmpty())
             throw new RuntimeException("Le panier est vide. Impossible de commander !");
-        }
+
         double total = 0.0;
         for (LignePaniers lp : cartLines) {
-            if (lp.getProduits() != null && lp.getProduits().getPrix() != null) {
+            if (lp.getProduits() != null && lp.getProduits().getPrix() != null)
                 total += lp.getProduits().getPrix() * lp.getQuantite();
-            }
         }
 
         Commandes commande = new Commandes();
@@ -106,31 +97,28 @@ public class CommandesServiceImpl implements CommandesService {
 
         Commandes savedCommande = commandesRepositorie.save(commande);
         List<LigneCommandes> orderLines = new ArrayList<>();
+
         for (LignePaniers lp : cartLines) {
             Produits prod = lp.getProduits();
             if (prod != null) {
                 int currentQty = prod.getQuantite() != null ? prod.getQuantite() : 0;
                 int orderedQty = lp.getQuantite() != null ? lp.getQuantite() : 0;
-
-                if (currentQty < orderedQty) {
+                if (currentQty < orderedQty)
                     throw new RuntimeException("Stock insuffisant pour le produit : " + prod.getNom());
-                }
 
                 prod.setQuantite(currentQty - orderedQty);
                 produitsRepositorie.save(prod);
+
                 LigneCommandes lc = new LigneCommandes();
                 lc.setQuantite(orderedQty);
                 lc.setPrixUnitaire(prod.getPrix() != null ? prod.getPrix() : 0.0);
                 lc.setProduit(prod);
                 lc.setCommandes(savedCommande);
-
-                LigneCommandes savedLc = ligneCommandesRepositorie.save(lc);
-                orderLines.add(savedLc);
+                orderLines.add(ligneCommandesRepositorie.save(lc));
             }
         }
 
         savedCommande.setLigneCommandes(orderLines);
-
         lignePaniersRepositorie.deleteAll(cartLines);
         cartLines.clear();
         paniersRepositorie.save(panier);
@@ -143,15 +131,8 @@ public class CommandesServiceImpl implements CommandesService {
         Commandes cmd = getCommandes(commandeId);
         if (cmd != null) {
             cmd.setCommandestatut(CommandeEnum.CONFIRMEE);
-            updateCommandes(cmd);
-
-            Paiements p = new Paiements();
-            p.setCommandes(cmd);
-            p.setMontant(cmd.getMontant());
-            p.setDatePaiement(new Date());
-            p.setStatutPaiement(StatutPaiementEnum.APPROUVE);
-            p.setMethodePaiement(PaiementEnum.valueOf(methode));
-            paiementsRepositorie.save(p);
+            cmd.setMethodePaiement(PaiementEnum.valueOf(methode));
+            commandesRepositorie.save(cmd);
         }
     }
 }

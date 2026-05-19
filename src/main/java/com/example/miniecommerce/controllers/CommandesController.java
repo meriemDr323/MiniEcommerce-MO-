@@ -1,16 +1,11 @@
 package com.example.miniecommerce.controllers;
 
 import com.example.miniecommerce.entities.Commandes;
-import com.example.miniecommerce.entities.Paiements;
 import com.example.miniecommerce.entities.Paniers;
 import com.example.miniecommerce.entities.Utilisateurs;
-import com.example.miniecommerce.enums.CommandeEnum;
-import com.example.miniecommerce.enums.PaiementEnum;
-import com.example.miniecommerce.enums.StatutPaiementEnum;
 import com.example.miniecommerce.services.CommandesService;
 import com.example.miniecommerce.services.PaniersService;
 import com.example.miniecommerce.services.UtilisateurService;
-import com.example.miniecommerce.services.PaiementService;
 import jakarta.servlet.http.HttpSession;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -22,7 +17,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.util.Date;
 import java.util.List;
 
 @Controller
@@ -31,7 +25,6 @@ public class CommandesController {
     private CommandesService commandesService;
     private PaniersService paniersService;
     private UtilisateurService utilisateurService;
-    private PaiementService paiementService;
 
     @RequestMapping("/checkout")
     public String checkout(Model model, HttpSession session) {
@@ -47,6 +40,7 @@ public class CommandesController {
                             @RequestParam String prenom,
                             @RequestParam String nom,
                             @RequestParam String email,
+                            @RequestParam String methode,
                             HttpSession session) {
         Utilisateurs user = utilisateurService.checkAndGetCurrentUser(session);
         user.setPrenom(prenom);
@@ -57,25 +51,11 @@ public class CommandesController {
 
         try {
             Commandes cmd = commandesService.passerCommande(user.getId(), adresse);
-            return "redirect:/paiement/" + cmd.getId();
+            commandesService.validerPaiementCommande(cmd.getId(), methode);
+            return "redirect:/confirmation/" + cmd.getId();
         } catch (Exception e) {
             return "redirect:/panier?erreur=" + e.getMessage();
         }
-    }
-
-    @RequestMapping("/paiement/{id}")
-    public String paiement(@PathVariable Long id, Model model) {
-        Commandes cmd = commandesService.getCommandes(id);
-        model.addAttribute("commande", cmd);
-        return "paiement";
-    }
-
-    @PostMapping("/commander/payer")
-    public String validerPaiement(@RequestParam Long commandeId,
-                                  @RequestParam String methode,
-                                  HttpSession session) {
-        commandesService.validerPaiementCommande(commandeId, methode);
-        return "redirect:/confirmation/" + commandeId;
     }
 
     @RequestMapping("/confirmation/{id}")

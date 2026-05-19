@@ -13,10 +13,5 @@ public interface UtilisateurService {
     void deleteAllUtilisateurs();
     List<Utilisateurs> getAllUtilisateurs();
     Utilisateurs getOrCreateDefaultClient();
-    Utilisateurs loginAdmin(String email);
     Utilisateurs checkAndGetCurrentUser(jakarta.servlet.http.HttpSession session);
-    boolean isAdmin(jakarta.servlet.http.HttpSession session);
-    boolean authenticateAdmin(String email, String password, jakarta.servlet.http.HttpSession session);
-    void logoutAdmin(jakarta.servlet.http.HttpSession session);
-    String handleAdminLogin(String email, String password, jakarta.servlet.http.HttpSession session, org.springframework.ui.Model model);
 }

@@ -3,155 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Panier - WatchLux</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Mon Panier - GlamBeauty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Outfit', sans-serif; background: #0a0a0a; color: #f1f1f1; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --rose: #e8678a; --rose-dark: #c94e70; --rose-light: #fce8ef;
+            --bordeaux: #8b1a4a; --cream: #fdf6f0; --beige: #f5e6d8;
+            --text: #3a2535; --text-light: #9b7a8b;
+        }
+        body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
 
-        nav {
-            background: rgba(10,10,10,0.95); border-bottom: 1px solid #222;
-            padding: 1rem 3rem; display: flex; justify-content: space-between; align-items: center;
-            position: sticky; top: 0; z-index: 100;
-        }
-        .logo { font-size: 1.6rem; font-weight: 700; color: #d4af37; letter-spacing: 2px; text-decoration: none; }
-        .logo span { color: #fff; }
-        .nav-links { display: flex; gap: 2rem; align-items: center; }
-        .nav-links a { color: #ccc; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
-        .nav-links a:hover, .nav-links a.active { color: #d4af37; }
-        .nav-cart {
-            background: #d4af37; color: #000 !important; font-weight: 700;
-            padding: 0.5rem 1.2rem; border-radius: 6px; text-decoration: none; font-size: 0.9rem;
-        }
+        nav { position: sticky; top: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 3.5rem; background: rgba(253,246,240,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid #f0dce8; }
+        .logo { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--bordeaux); text-decoration: none; letter-spacing: 2px; }
+        .logo em { color: var(--rose); font-style: italic; }
+        .nav-center { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-center a { color: var(--text); text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; position: relative; }
+        .nav-center a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px; background: var(--rose); transform: scaleX(0); transition: transform 0.3s; }
+        .nav-center a:hover::after, .nav-center a.active::after { transform: scaleX(1); }
+        .nav-center a:hover, .nav-center a.active { color: var(--rose-dark); }
+        .nav-cart { display: flex; align-items: center; gap: 0.5rem; background: var(--bordeaux); color: #fff !important; padding: 0.6rem 1.6rem; border-radius: 2px; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+        .nav-cart:hover { background: var(--rose-dark); }
 
         .page-header {
-            background: linear-gradient(135deg, #111 0%, #1a1208 100%);
-            padding: 3rem; border-bottom: 1px solid #1e1e1e;
-            display: flex; justify-content: space-between; align-items: center;
+            position: relative; overflow: hidden;
+            min-height: 280px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid #f0dce8;
         }
-        .page-header h1 { font-size: 2rem; font-weight: 700; }
-        .page-header h1 span { color: #d4af37; }
-        .page-header p { color: #666; margin-top: 0.4rem; }
+        .page-header-img { position: relative; overflow: hidden; }
+        .page-header-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.92) saturate(1.1); }
+        .page-header-img-overlay { position: absolute; inset: 0; background: linear-gradient(to right, transparent 60%, var(--cream) 100%); }
+        .page-header-content { background: linear-gradient(135deg, var(--rose-light), var(--beige)); padding: 3.5rem 3.5rem; display: flex; flex-direction: column; justify-content: center; }
+        .page-header-actions { display: flex; justify-content: flex-end; padding: 1.5rem 0 0; }
+        .page-header-label { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--rose); font-weight: 600; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+        .page-header-label::before { content: ''; display: block; width: 30px; height: 1px; background: var(--rose); }
+        .page-header h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 400; color: var(--bordeaux); }
+        .page-header h1 em { font-style: italic; color: var(--rose); }
+        .page-header p { color: var(--text-light); margin-top: 0.5rem; font-size: 0.92rem; font-weight: 300; }
 
-        .content { max-width: 1100px; margin: 0 auto; padding: 2.5rem 3rem; }
-
-        /* LAYOUT */
+        .content { max-width: 1100px; margin: 0 auto; padding: 3rem 3.5rem; }
         .cart-layout { display: grid; grid-template-columns: 1fr 340px; gap: 2rem; align-items: flex-start; }
 
-        /* CART TABLE */
-        .cart-table { background: #111; border: 1px solid #1e1e1e; border-radius: 12px; overflow: hidden; }
+        .cart-table { background: #fff; border: 1px solid #f0e0ea; overflow: hidden; }
         .cart-table table { width: 100%; border-collapse: collapse; }
-        .cart-table th {
-            background: #161616; padding: 1rem 1.25rem;
-            font-size: 0.8rem; color: #555; text-transform: uppercase; letter-spacing: 1px;
-            text-align: left; border-bottom: 1px solid #1e1e1e;
-        }
-        .cart-table td { padding: 1.25rem; border-bottom: 1px solid #161616; vertical-align: middle; }
+        .cart-table th { background: var(--rose-light); padding: 1rem 1.25rem; font-size: 0.72rem; color: var(--bordeaux); text-transform: uppercase; letter-spacing: 1.5px; text-align: left; border-bottom: 1px solid #f0dce8; font-weight: 600; }
+        .cart-table td { padding: 1.25rem; border-bottom: 1px solid #fdf0f5; vertical-align: middle; }
         .cart-table tr:last-child td { border-bottom: none; }
         .product-info-cell { display: flex; align-items: center; gap: 1rem; }
-        .product-icon {
-            width: 50px; height: 50px; background: #1a1208; border-radius: 8px;
-            display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-        .product-cell-name { font-weight: 600; color: #f1f1f1; }
-        .product-cell-cat { font-size: 0.75rem; color: #555; margin-top: 0.2rem; }
-        .price-cell { color: #d4af37; font-weight: 600; }
-        .qty-cell { color: #999; }
-        .total-cell { color: #f1f1f1; font-weight: 700; }
-        .del-link { color: #ef4444; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
-        .del-link:hover { color: #dc2626; }
+        .product-icon { width: 60px; height: 60px; background: linear-gradient(135deg, var(--rose-light), var(--beige)); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; border: 1px solid #f0dce8; overflow: hidden; }
+        .product-icon img { width: 100%; height: 100%; object-fit: contain; }
+        .product-cell-name { font-family: 'Cormorant Garamond', serif; font-weight: 600; color: var(--bordeaux); font-size: 1.05rem; }
+        .product-cell-cat { font-size: 0.72rem; color: var(--text-light); margin-top: 0.2rem; letter-spacing: 1px; text-transform: uppercase; }
+        .price-cell { color: var(--bordeaux); font-weight: 600; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; }
+        .qty-cell { color: var(--text-light); font-weight: 500; }
+        .total-cell { color: var(--text); font-weight: 700; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; }
+        .del-link { color: var(--rose); text-decoration: none; font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid var(--rose); transition: all 0.2s; }
+        .del-link:hover { color: var(--rose-dark); border-color: var(--rose-dark); }
 
-        /* SUMMARY CARD */
-        .summary-card {
-            background: #111; border: 1px solid #1e1e1e; border-radius: 12px;
-            padding: 1.75rem; position: sticky; top: 100px;
-        }
-        .summary-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.5rem; border-bottom: 1px solid #1e1e1e; padding-bottom: 0.75rem; }
-        .summary-row { display: flex; justify-content: space-between; margin-bottom: 0.9rem; font-size: 0.95rem; color: #999; }
-        .summary-total {
-            display: flex; justify-content: space-between;
-            font-size: 1.25rem; font-weight: 700; color: #d4af37;
-            border-top: 1px solid #1e1e1e; padding-top: 1rem; margin-top: 1rem; margin-bottom: 1.5rem;
-        }
-        .btn-checkout {
-            display: block; width: 100%; text-align: center;
-            background: #d4af37; color: #000; font-weight: 700; font-size: 1rem;
-            padding: 0.9rem; border-radius: 8px; text-decoration: none; transition: background 0.2s;
-        }
-        .btn-checkout:hover { background: #c49e2d; }
-        .btn-continue {
-            display: block; width: 100%; text-align: center;
-            background: transparent; color: #666; border: 1px solid #222;
-            padding: 0.75rem; border-radius: 8px; text-decoration: none; margin-top: 0.75rem;
-            font-size: 0.9rem; transition: all 0.2s;
-        }
-        .btn-continue:hover { border-color: #555; color: #ccc; }
+        .summary-card { background: #fff; border: 1px solid #f0e0ea; padding: 1.75rem; position: sticky; top: 100px; }
+        .summary-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--bordeaux); margin-bottom: 1.5rem; border-bottom: 1px solid #f5e6ee; padding-bottom: 0.75rem; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 0.9rem; font-size: 0.9rem; color: var(--text-light); }
+        .summary-total { display: flex; justify-content: space-between; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--bordeaux); border-top: 1px solid #f5e6ee; padding-top: 1rem; margin-top: 1rem; margin-bottom: 1.5rem; }
+        .btn-checkout { display: block; width: 100%; text-align: center; background: var(--bordeaux); color: #fff; font-weight: 600; font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.95rem; text-decoration: none; transition: background 0.2s; }
+        .btn-checkout:hover { background: var(--rose-dark); }
+        .btn-continue { display: block; width: 100%; text-align: center; background: transparent; color: var(--text-light); border: 1.5px solid #f0dce8; padding: 0.75rem; text-decoration: none; margin-top: 0.75rem; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; transition: all 0.2s; }
+        .btn-continue:hover { border-color: var(--rose); color: var(--rose); }
+        .btn-vider { background: transparent; color: var(--rose); border: 1.5px solid var(--rose); padding: 0.5rem 1.2rem; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: all 0.2s; }
+        .btn-vider:hover { background: var(--rose-light); }
 
-        /* VIDER */
-        .btn-vider {
-            background: transparent; color: #ef4444; border: 1px solid #ef4444;
-            padding: 0.5rem 1rem; border-radius: 6px; font-family: 'Outfit', sans-serif;
-            font-size: 0.85rem; cursor: pointer; text-decoration: none; transition: all 0.2s;
-        }
-        .btn-vider:hover { background: rgba(239,68,68,0.1); }
-
-        /* EMPTY */
         .empty-cart { text-align: center; padding: 5rem 2rem; }
-        .empty-icon { font-size: 4rem; margin-bottom: 1rem; }
-        .empty-cart h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
-        .empty-cart p { color: #555; margin-bottom: 2rem; }
-        .btn-shop {
-            display: inline-block; background: #d4af37; color: #000; font-weight: 700;
-            padding: 0.85rem 2rem; border-radius: 8px; text-decoration: none; transition: background 0.2s;
-        }
-        .btn-shop:hover { background: #c49e2d; }
+        .empty-icon { font-size: 5rem; margin-bottom: 1.5rem; }
+        .empty-cart h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--bordeaux); margin-bottom: 0.5rem; }
+        .empty-cart p { color: var(--text-light); margin-bottom: 2rem; font-weight: 300; }
+        .btn-shop { display: inline-block; background: var(--bordeaux); color: #fff; font-weight: 600; font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.9rem 2.2rem; text-decoration: none; transition: background 0.2s; }
+        .btn-shop:hover { background: var(--rose-dark); }
 
-        footer { border-top: 1px solid #1a1a1a; text-align: center; padding: 2rem; color: #555; font-size: 0.85rem; }
-        footer span { color: #d4af37; }
+        footer { background: var(--bordeaux); padding: 2rem 3.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: rgba(255,255,255,0.9); letter-spacing: 2px; }
+        .footer-logo em { color: var(--rose); font-style: italic; }
+        .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+        .footer-links { display: flex; gap: 1.5rem; }
+        .footer-links a { font-size: 0.72rem; color: rgba(255,255,255,0.5); text-decoration: none; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--rose); }
+
+        @media (max-width: 900px) { .cart-layout { grid-template-columns: 1fr; } nav, .content { padding-left: 1.5rem; padding-right: 1.5rem; } .page-header { grid-template-columns: 1fr; } .page-header-img { height: 220px; } .page-header-content { padding: 2rem 1.5rem; } }
     </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav>
-    <a href="/" class="logo">Watch<span>Lux</span></a>
-    <div class="nav-links">
+    <a href="/" class="logo">Glam<em>Beauty</em></a>
+    <div class="nav-center">
         <a href="/">Accueil</a>
         <a href="/produits">Boutique</a>
-        <a href="/panier" class="nav-cart active">🛒 Mon Panier</a>
     </div>
+    <a href="/panier" class="nav-cart active">🛍 Panier</a>
 </nav>
 
-<!-- PAGE HEADER -->
 <div class="page-header">
-    <div>
-        <h1>Mon <span>Panier</span></h1>
-        <p>Vérifiez vos articles avant de passer commande.</p>
+    <div class="page-header-img">
+        <img src="/images/background.jpg" alt="GlamBeauty Panier">
+        <div class="page-header-img-overlay"></div>
     </div>
-    <a th:if="${panier.lignePaniers != null and !#lists.isEmpty(panier.lignePaniers)}"
-       href="/panier/vider" class="btn-vider">Vider le panier</a>
+    <div class="page-header-content">
+        <div class="page-header-label">Votre sélection</div>
+        <h1>Mon <em>Panier</em></h1>
+        <p>Vérifiez vos produits beauté avant de passer commande.</p>
+        <div class="page-header-actions">
+            <a th:if="${panier.lignePaniers != null and !#lists.isEmpty(panier.lignePaniers)}" href="/panier/vider" class="btn-vider">🗑 Vider le panier</a>
+        </div>
+    </div>
 </div>
 
 <div class="content">
-
-    <!-- PANIER VIDE -->
     <div th:if="${panier.lignePaniers == null or #lists.isEmpty(panier.lignePaniers)}" class="empty-cart">
-        <div class="empty-icon">🛒</div>
+        <div class="empty-icon">🛍️</div>
         <h3>Votre panier est vide</h3>
-        <p>Vous n'avez pas encore ajouté de montres à votre panier.</p>
-        <a href="/produits" class="btn-shop">Découvrir nos montres</a>
+        <p>Vous n'avez pas encore ajouté de produits beauté à votre panier.</p>
+        <a href="/produits" class="btn-shop">💄 Découvrir nos produits</a>
     </div>
 
-    <!-- PANIER REMPLI -->
     <div th:if="${panier.lignePaniers != null and !#lists.isEmpty(panier.lignePaniers)}" class="cart-layout">
-
-        <!-- TABLEAU DES ARTICLES -->
         <div class="cart-table">
             <table>
                 <thead>
                     <tr>
-                        <th>Montre</th>
+                        <th>Produit</th>
                         <th>Prix</th>
                         <th>Qté</th>
                         <th>Total</th>
@@ -162,7 +140,10 @@
                     <tr th:each="lp : ${panier.lignePaniers}">
                         <td>
                             <div class="product-info-cell">
-                                <div class="product-icon">⌚</div>
+                                <div class="product-icon">
+                                    <img th:if="${lp.produits.image != null and lp.produits.image != ''}" th:src="@{'/images/' + ${lp.produits.image}}" alt="Produit">
+                                    <span th:if="${lp.produits.image == null or lp.produits.image == ''}">💄</span>
+                                </div>
                                 <div>
                                     <div class="product-cell-name" th:text="${lp.produits.nom}">Nom</div>
                                     <div class="product-cell-cat" th:text="${lp.produits.categorie != null ? lp.produits.categorie.nom : ''}">Catégorie</div>
@@ -172,38 +153,31 @@
                         <td class="price-cell" th:text="${lp.produits.prix} + ' DH'">Prix</td>
                         <td class="qty-cell" th:text="${lp.quantite}">Qté</td>
                         <td class="total-cell" th:text="${lp.produits.prix * lp.quantite} + ' DH'">Total</td>
-                        <td>
-                            <a th:href="@{/panier/supprimer/{id}(id=${lp.id})}" class="del-link">Supprimer</a>
-                        </td>
+                        <td><a th:href="@{/panier/supprimer/{id}(id=${lp.id})}" class="del-link">Retirer</a></td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <!-- RÉSUMÉ COMMANDE -->
         <div class="summary-card">
-            <div class="summary-title">Résumé</div>
-            <div class="summary-row">
-                <span>Sous-total</span>
-                <span th:text="${total} + ' DH'">0 DH</span>
-            </div>
-            <div class="summary-row">
-                <span>Livraison</span>
-                <span style="color: #10b981; font-weight: 600;">Gratuite</span>
-            </div>
-            <div class="summary-total">
-                <span>Total</span>
-                <span th:text="${total} + ' DH'">0 DH</span>
-            </div>
+            <div class="summary-title">🌸 Récapitulatif</div>
+            <div class="summary-row"><span>Sous-total</span><span th:text="${total} + ' DH'">0 DH</span></div>
+            <div class="summary-row"><span>Livraison</span><span style="color:#0d9e6e;font-weight:600;">Gratuite ✓</span></div>
+            <div class="summary-total"><span>Total</span><span th:text="${total} + ' DH'">0 DH</span></div>
             <a href="/checkout" class="btn-checkout">Valider ma commande →</a>
             <a href="/produits" class="btn-continue">Continuer mes achats</a>
         </div>
-
     </div>
 </div>
 
 <footer>
-    <p>© 2025 <span>WatchLux</span> — Tous droits réservés.</p>
+    <span class="footer-logo">Glam<em>Beauty</em></span>
+    <p class="footer-copy">© 2025 GlamBeauty · Maquillage · Soins · Accessoires</p>
+    <div class="footer-links">
+        <a href="#">À propos</a>
+        <a href="#">Contact</a>
+        <a href="/produits">Boutique</a>
+    </div>
 </footer>
 
 </body>

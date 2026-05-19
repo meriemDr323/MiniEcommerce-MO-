@@ -24,6 +24,7 @@ public class Utilisateurs {
     private String nom;
     private String prenom;
     private String email;
+    @Enumerated(EnumType.STRING)
     private UtilisateurRoleEnum UtilisateurRole;
 
     @OneToMany(mappedBy ="utilisateur" , fetch = FetchType.LAZY)

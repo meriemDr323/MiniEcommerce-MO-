@@ -23,6 +23,8 @@ public class ProduitsController {
     private CategoriesService categoriesService;
     private UtilisateurService utilisateurService;
 
+
+
     @RequestMapping("/")
     public String accueil(Model model, HttpSession session) {
         utilisateurService.checkAndGetCurrentUser(session);

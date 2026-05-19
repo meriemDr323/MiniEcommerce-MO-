@@ -49,41 +49,21 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
     @Override
     public Utilisateurs getOrCreateDefaultClient() {
-        Utilisateurs user = null;
         List<Utilisateurs> tous = utilisateursRepositorie.findAll();
         for (Utilisateurs u : tous) {
             if (u.getUtilisateurRole() == UtilisateurRoleEnum.Client) {
-                user = u;
-                if ("".equals(user.getNom())) {
-                    user.setNom("");
-                    user.setPrenom("");
-                    user.setEmail("");
-                    user = utilisateursRepositorie.save(user);
-                }
-                break;
-            }
-        }
-        if (user == null) {
-            user = Utilisateurs.builder()
-                    .nom("")
-                    .prenom("")
-                    .email("")
-                    .UtilisateurRole(UtilisateurRoleEnum.Client)
-                    .build();
-            user = utilisateursRepositorie.save(user);
-        }
-        paniersService.getOrCreatePanierForUtilisateur(user.getId());
-        return user;
-    }
-
-    @Override
-    public Utilisateurs loginAdmin(String email) {
-        for (Utilisateurs u : utilisateursRepositorie.findAll()) {
-            if (u.getUtilisateurRole() == UtilisateurRoleEnum.Administrateur && u.getEmail() != null && u.getEmail().equalsIgnoreCase(email)) {
                 return u;
             }
         }
-        return null;
+        Utilisateurs user = Utilisateurs.builder()
+                .nom("")
+                .prenom("")
+                .email("")
+                .UtilisateurRole(UtilisateurRoleEnum.Client)
+                .build();
+        user = utilisateursRepositorie.save(user);
+        paniersService.getOrCreatePanierForUtilisateur(user.getId());
+        return user;
     }
 
     @Override
@@ -94,34 +74,5 @@ public class UtilisateurServiceImpl implements UtilisateurService {
             session.setAttribute("currentUser", user);
         }
         return user;
-    }
-
-    @Override
-    public boolean isAdmin(jakarta.servlet.http.HttpSession session) {
-        return session.getAttribute("isAdmin") != null;
-    }
-
-    @Override
-    public boolean authenticateAdmin(String email, String password, jakarta.servlet.http.HttpSession session) {
-        Utilisateurs admin = loginAdmin(email);
-        if (admin != null && "yahya123".equals(password)) {
-            session.setAttribute("isAdmin", true);
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public void logoutAdmin(jakarta.servlet.http.HttpSession session) {
-        session.removeAttribute("isAdmin");
-    }
-
-    @Override
-    public String handleAdminLogin(String email, String password, jakarta.servlet.http.HttpSession session, org.springframework.ui.Model model) {
-        if (authenticateAdmin(email, password, session)) {
-            return "redirect:/admin";
-        }
-        model.addAttribute("error", "Identifiant administrateur ou mot de passe incorrect !");
-        return "admin_login";
     }
 }

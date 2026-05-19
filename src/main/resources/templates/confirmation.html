@@ -3,74 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Commande Confirmée - WatchLux</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Commande Confirmée - GlamBeauty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Outfit', sans-serif; background: #0a0a0a; color: #f1f1f1; }
-        nav {
-            background: rgba(10,10,10,0.95); border-bottom: 1px solid #222;
-            padding: 1rem 3rem; display: flex; justify-content: space-between; align-items: center;
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --rose: #e8678a; --rose-dark: #c94e70; --rose-light: #fce8ef;
+            --bordeaux: #8b1a4a; --cream: #fdf6f0; --beige: #f5e6d8;
+            --text: #3a2535; --text-light: #9b7a8b;
         }
-        .logo { font-size: 1.6rem; font-weight: 700; color: #d4af37; letter-spacing: 2px; text-decoration: none; }
-        .logo span { color: #fff; }
-        .nav-links { display: flex; gap: 2rem; align-items: center; }
-        .nav-links a { color: #ccc; text-decoration: none; font-size: 0.95rem; }
-        .nav-links a:hover { color: #d4af37; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
 
-        .confirmation {
-            max-width: 600px; margin: 5rem auto; text-align: center; padding: 2rem;
-        }
+        nav { position: sticky; top: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 3.5rem; background: rgba(253,246,240,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid #f0dce8; }
+        .logo { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--bordeaux); text-decoration: none; letter-spacing: 2px; }
+        .logo em { color: var(--rose); font-style: italic; }
+        .nav-center { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-center a { color: var(--text); text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; position: relative; }
+        .nav-center a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px; background: var(--rose); transform: scaleX(0); transition: transform 0.3s; }
+        .nav-center a:hover::after { transform: scaleX(1); }
+        .nav-center a:hover { color: var(--rose-dark); }
+        .nav-cart { display: flex; align-items: center; gap: 0.5rem; background: var(--bordeaux); color: #fff !important; padding: 0.6rem 1.6rem; border-radius: 2px; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+        .nav-cart:hover { background: var(--rose-dark); }
+
+        .page-header { position: relative; overflow: hidden; min-height: 280px; display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #f0dce8; }
+        .page-header-img { position: relative; overflow: hidden; }
+        .page-header-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.92) saturate(1.1); }
+        .page-header-img-overlay { position: absolute; inset: 0; background: linear-gradient(to right, transparent 60%, var(--cream) 100%); }
+        .page-header-content { background: linear-gradient(135deg, var(--rose-light), var(--beige)); padding: 3.5rem; display: flex; flex-direction: column; justify-content: center; }
+        .page-header-label { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--rose); font-weight: 600; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+        .page-header-label::before { content: ''; display: block; width: 30px; height: 1px; background: var(--rose); }
+        .page-header h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 400; color: var(--bordeaux); }
+        .page-header h1 em { font-style: italic; color: var(--rose); }
+        .page-header p { color: var(--text-light); margin-top: 0.5rem; font-size: 0.92rem; font-weight: 300; }
+
+        .confirmation { max-width: 620px; margin: 4rem auto; text-align: center; padding: 2rem; }
+
         .check-circle {
-            width: 90px; height: 90px; background: rgba(212,175,55,0.15); border-radius: 50%;
+            width: 110px; height: 110px;
+            border: 1.5px solid var(--rose);
             display: flex; align-items: center; justify-content: center;
-            font-size: 2.5rem; margin: 0 auto 2rem; border: 2px solid #d4af37;
+            font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--rose);
+            margin: 0 auto 2.5rem;
+            background: linear-gradient(135deg, var(--rose-light), var(--beige));
         }
-        h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem; }
-        h1 span { color: #d4af37; }
-        .sub { color: #666; font-size: 1rem; margin-bottom: 2.5rem; line-height: 1.6; }
 
-        .order-card {
-            background: #111; border: 1px solid #1e1e1e; border-radius: 12px;
-            padding: 1.75rem; text-align: left; margin-bottom: 2rem;
-        }
-        .order-card h3 { font-size: 0.85rem; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
-        .order-row { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid #161616; font-size: 0.95rem; }
+        .confirm-label { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--rose); font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.8rem; }
+        .confirm-label::before, .confirm-label::after { content: ''; display: block; width: 30px; height: 1px; background: var(--rose); }
+
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 400; color: var(--bordeaux); margin-bottom: 0.75rem; }
+        h1 em { font-style: italic; color: var(--rose); }
+        .sub { color: var(--text-light); font-size: 0.95rem; margin-bottom: 3rem; line-height: 1.8; font-weight: 300; }
+
+        .order-card { background: #fff; border: 1px solid #f0e0ea; padding: 1.75rem; text-align: left; margin-bottom: 2.5rem; }
+        .order-card h3 { font-size: 0.72rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; font-weight: 600; }
+        .order-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #fdf0f5; font-size: 0.93rem; }
         .order-row:last-child { border-bottom: none; }
-        .order-row span:first-child { color: #666; }
-        .order-row span:last-child { font-weight: 600; color: #f1f1f1; }
-        .total-row span:last-child { color: #d4af37; font-size: 1.1rem; }
+        .order-row span:first-child { color: var(--text-light); }
+        .order-row span:last-child { font-weight: 600; color: var(--text); }
+        .total-row span:last-child { font-family: 'Cormorant Garamond', serif; color: var(--bordeaux); font-size: 1.2rem; }
 
-        .btn-gold {
-            display: inline-block; background: #d4af37; color: #000; font-weight: 700;
-            padding: 0.85rem 2rem; border-radius: 8px; text-decoration: none; transition: background 0.2s;
-        }
-        .btn-gold:hover { background: #c49e2d; }
-        .btn-outline {
-            display: inline-block; border: 1px solid #333; color: #999;
-            padding: 0.85rem 2rem; border-radius: 8px; text-decoration: none; margin-left: 1rem; transition: all 0.2s;
-        }
-        .btn-outline:hover { border-color: #d4af37; color: #d4af37; }
+        .btn-primary { display: inline-block; background: var(--bordeaux); color: #fff; font-weight: 600; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.9rem 2.2rem; text-decoration: none; transition: background 0.2s; }
+        .btn-primary:hover { background: var(--rose-dark); }
+        .btn-outline { display: inline-block; border: 1.5px solid #f0dce8; color: var(--text-light); padding: 0.88rem 2rem; text-decoration: none; margin-left: 1rem; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; transition: all 0.2s; }
+        .btn-outline:hover { border-color: var(--rose); color: var(--rose); }
 
-        footer { border-top: 1px solid #1a1a1a; text-align: center; padding: 2rem; color: #555; font-size: 0.85rem; margin-top: 4rem; }
-        footer span { color: #d4af37; }
+        footer { background: var(--bordeaux); padding: 2rem 3.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 5rem; }
+        .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: rgba(255,255,255,0.9); letter-spacing: 2px; }
+        .footer-logo em { color: var(--rose); font-style: italic; }
+        .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+        .footer-links { display: flex; gap: 1.5rem; }
+        .footer-links a { font-size: 0.72rem; color: rgba(255,255,255,0.5); text-decoration: none; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--rose); }
+        @media (max-width: 900px) { nav { padding: 1rem 1.5rem; } .page-header { grid-template-columns: 1fr; } .page-header-img { height: 220px; } .page-header-content { padding: 2rem 1.5rem; } }
     </style>
 </head>
 <body>
 
 <nav>
-    <a href="/" class="logo">Watch<span>Lux</span></a>
-    <div class="nav-links">
+    <a href="/" class="logo">Glam<em>Beauty</em></a>
+    <div class="nav-center">
         <a href="/">Accueil</a>
         <a href="/produits">Boutique</a>
-        <a href="/panier">Mon Panier</a>
     </div>
+    <a href="/panier" class="nav-cart">🛍 Panier</a>
 </nav>
+
+<div class="page-header">
+    <div class="page-header-img">
+        <img src="/images/background.jpg" alt="GlamBeauty Confirmation">
+        <div class="page-header-img-overlay"></div>
+    </div>
+    <div class="page-header-content">
+        <div class="page-header-label">Merci pour votre confiance</div>
+        <h1>Commande <em>Confirmée</em></h1>
+        <p>Vos produits beauté sont en cours de préparation. 🌸</p>
+    </div>
+</div>
 
 <div class="confirmation">
     <div class="check-circle">✓</div>
-    <h1>Commande <span>Confirmée</span> !</h1>
-    <p class="sub">Merci pour votre commande. Votre montre est en cours de préparation et sera livrée à votre adresse dans les meilleurs délais.</p>
+    <p class="sub">Vous serez livré à votre adresse dans les meilleurs délais.</p>
 
     <div class="order-card">
         <h3>Détails de la commande</h3>
@@ -83,8 +115,12 @@
             <span th:text="${commande.adresseDeLivraison}">Adresse</span>
         </div>
         <div class="order-row">
+            <span>Mode de paiement</span>
+            <span th:text="${commande.methodePaiement}">Méthode</span>
+        </div>
+        <div class="order-row">
             <span>Statut</span>
-            <span>En attente de traitement</span>
+            <span style="color:#0d9e6e;">En cours de traitement ✓</span>
         </div>
         <div class="order-row total-row">
             <span>Montant total</span>
@@ -92,12 +128,18 @@
         </div>
     </div>
 
-    <a href="/produits" class="btn-gold">Continuer mes achats</a>
+    <a href="/produits" class="btn-primary">💄 Continuer mes achats</a>
     <a href="/" class="btn-outline">Retour à l'accueil</a>
 </div>
 
 <footer>
-    <p>© 2025 <span>WatchLux</span> — Tous droits réservés.</p>
+    <span class="footer-logo">Glam<em>Beauty</em></span>
+    <p class="footer-copy">© 2025 GlamBeauty · Maquillage · Soins · Accessoires</p>
+    <div class="footer-links">
+        <a href="#">À propos</a>
+        <a href="#">Contact</a>
+        <a href="/produits">Boutique</a>
+    </div>
 </footer>
 
 </body>
